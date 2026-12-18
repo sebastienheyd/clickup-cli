@@ -41,3 +41,5 @@ All notable changes to this project are documented here. The format follows
 - A `GET` is sent again up to three times after a network error.
 - Text output by default, `-o json` for scripts; stable exit codes, including
   6 for a page changed since it was read.
+- Prebuilt binaries for Linux (x86_64 and ARM64, static) and macOS (Apple
+  Silicon and Intel), attached to each GitHub release.

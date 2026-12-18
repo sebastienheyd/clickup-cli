@@ -17,6 +17,32 @@ task is read, its comments are converted back to Markdown.
 
 ## Install
 
+### Prebuilt binary
+
+Each [release](https://github.com/sebastienheyd/clickup-cli/releases) ships an
+archive per platform, with a `SHA256SUMS` file:
+
+| Platform | Target |
+|----------|--------|
+| Linux x86_64 (static, any distribution) | `x86_64-unknown-linux-musl` |
+| Linux ARM64 (static, any distribution) | `aarch64-unknown-linux-musl` |
+| macOS Apple Silicon | `aarch64-apple-darwin` |
+| macOS Intel | `x86_64-apple-darwin` |
+
+```sh
+target=x86_64-unknown-linux-musl   # pick yours from the table above
+curl -fsSL "https://github.com/sebastienheyd/clickup-cli/releases/latest/download/clickup-cli-$target.tar.gz" | tar xz
+mkdir -p ~/.local/bin
+install -m 755 "clickup-cli-$target/clickup-cli" ~/.local/bin/
+```
+
+`~/.local/bin` must be in your `PATH`. On macOS, an archive downloaded with a
+browser is quarantined and the binary is blocked at first launch, as it is not
+signed: `xattr -d com.apple.quarantine ~/.local/bin/clickup-cli` lifts it.
+Downloading with `curl`, as above, avoids this.
+
+### From source
+
 Requires a Rust toolchain, 1.88 or later:
 
 ```sh
@@ -24,10 +50,12 @@ cargo install --git https://github.com/sebastienheyd/clickup-cli --locked
 ```
 
 From a clone of the repository: `cargo install --path . --locked` (or
-`make install`).
+`make install`). The binary goes to `~/.cargo/bin`, which must be in your
+`PATH`.
 
-The binary goes to `~/.cargo/bin`, which must be in your `PATH`. Shell
-completion: `clickup-cli completion bash|zsh|fish > <your completion dir>`.
+### Shell completion
+
+`clickup-cli completion bash|zsh|fish > <your completion dir>`.
 
 ## Authentication
 
@@ -259,6 +287,18 @@ records requests. The rich-text conversion is checked against fixtures whose
 expected outputs come from clickup-mcp's TypeScript code: to add a case, write
 its input under `tests/fixtures/richtext` and run
 `tests/fixtures/generate/generate.ts` (see its header).
+
+### Releasing
+
+1. Set the new version in `Cargo.toml` and run `cargo build` to update
+   `Cargo.lock`.
+2. In `CHANGELOG.md`, rename `## Unreleased` to `## [X.Y.Z] - YYYY-MM-DD`:
+   this section becomes the release notes.
+3. Commit, then tag and push: `git tag vX.Y.Z && git push origin main vX.Y.Z`.
+
+The `Release` workflow builds the four archives and publishes the release. It
+refuses a tag that does not match the version in `Cargo.toml`. Run it by hand
+from the Actions tab to check the builds without publishing anything.
 
 ## License
 
