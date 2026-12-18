@@ -42,4 +42,5 @@ All notable changes to this project are documented here. The format follows
 - Text output by default, `-o json` for scripts; stable exit codes, including
   6 for a page changed since it was read.
 - Prebuilt binaries for Linux (x86_64 and ARM64, static) and macOS (Apple
-  Silicon and Intel), attached to each GitHub release.
+  Silicon and Intel), attached to each GitHub release, and `install.sh` to
+  download, check and install the right one.

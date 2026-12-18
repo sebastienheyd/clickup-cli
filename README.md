@@ -17,7 +17,29 @@ task is read, its comments are converted back to Markdown.
 
 ## Install
 
-### Prebuilt binary
+### Install script
+
+On Linux (x86_64, ARM64) and macOS (Apple Silicon, Intel):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/sebastienheyd/clickup-cli/main/install.sh | sh
+```
+
+The script picks the archive for your system, checks it against the release's
+`SHA256SUMS`, and installs the binary to `~/.local/bin`, telling you if that
+directory is not in your `PATH`. Run it again to upgrade. Options, passed after
+`sh -s --`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/sebastienheyd/clickup-cli/main/install.sh \
+  | sh -s -- --version v0.1.0 --dir /usr/local/bin
+```
+
+`--version` and `--dir` can also be set with `CLICKUP_CLI_VERSION` and
+`CLICKUP_CLI_INSTALL_DIR`. A directory you cannot write to, such as
+`/usr/local/bin`, needs `sudo sh` instead of `sh`.
+
+### Prebuilt binary, by hand
 
 Each [release](https://github.com/sebastienheyd/clickup-cli/releases) ships an
 archive per platform, with a `SHA256SUMS` file:
