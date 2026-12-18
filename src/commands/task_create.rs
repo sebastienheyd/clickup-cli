@@ -128,12 +128,16 @@ pub fn create(ctx: &Ctx, args: &CreateArgs) -> Result<String> {
     }
     if ctx.json() {
         // Tags and fields are set after creation: the creation answer does not hold them.
-        if !args.tags.is_empty()
-            && let Ok(fresh) = ctx.api.get(&format!("task/{id}"), &[])
-        {
-            return Ok(to_json(&fresh));
+        if args.tags.is_empty() && field_changes.is_empty() {
+            return Ok(to_json(&created));
         }
-        return Ok(to_json(&created));
+        return Ok(match ctx.api.get(&format!("task/{id}"), &[]) {
+            Ok(fresh) => to_json(&fresh),
+            Err(e) => {
+                eprintln!("warning: the task was created but could not be read back: {e}");
+                to_json(&created)
+            }
+        });
     }
     let shown = created.get("custom_id").and_then(Value::as_str).filter(|c| !c.is_empty()).unwrap_or(&id);
     let url = created.get("url").and_then(Value::as_str).map(str::to_string).unwrap_or_else(|| task_url(&id));
@@ -171,6 +175,31 @@ mod tests {
         a.fields = vec!["Count=3".into()];
         create(&ctx, &a).unwrap();
         assert_eq!(fake.bodies(Method::Post)[1], json!({"value": 3.0}));
+    }
+
+    #[test]
+    fn json_is_read_back_after_setting_fields() {
+        let fake = FakeTransport::new();
+        fake.on(
+            Method::Get,
+            "/list/901200000001/field",
+            200,
+            r#"{"fields":[{"id":"f-num","name":"Count","type":"number","type_config":{}}]}"#,
+        );
+        fake.on(Method::Get, "/v2/user", 200, r#"{"user":{"id":42,"username":"Me"}}"#);
+        fake.on(Method::Post, "/list/901200000001/task", 200, CREATED);
+        fake.on(Method::Post, "/task/86abc1111/field/f-num", 200, "{}");
+        fake.on(
+            Method::Get,
+            "/v2/task/86abc1111",
+            200,
+            r#"{"id":"86abc1111","custom_fields":[{"id":"f-num","value":"3"}]}"#,
+        );
+        let (ctx, _d) = ctx(&fake, OutputFormat::Json);
+        let mut a = args();
+        a.fields = vec!["Count=3".into()];
+        let v: Value = serde_json::from_str(&create(&ctx, &a).unwrap()).unwrap();
+        assert_eq!(v["custom_fields"][0]["value"], "3");
     }
 
     #[test]

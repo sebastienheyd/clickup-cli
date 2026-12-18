@@ -8,7 +8,7 @@ use crate::members::{Member, id_string, team_members};
 use crate::richtext::from_quill::from_quill;
 use serde_json::{Value, json};
 use std::cell::RefCell;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 pub const COMMENTS_PER_PAGE: usize = 25;
 pub const MAX_COMMENT_PAGES: usize = 10;
@@ -176,6 +176,24 @@ fn load_history(ctx: &Ctx, id: &str) -> Result<Vec<(u64, String)>> {
 }
 
 /// Downloads the images of a Markdown text into `dir` and points the links at the files.
+/// Writes `bytes` to `dir/name`, or `dir/<n>-name` when that file exists:
+/// a file already on disk is never overwritten.
+fn write_new_file(dir: &Path, name: &str, bytes: &[u8]) -> std::io::Result<PathBuf> {
+    use std::io::Write;
+    for n in 0..1000 {
+        let path = if n == 0 { dir.join(name) } else { dir.join(format!("{n}-{name}")) };
+        match std::fs::OpenOptions::new().write(true).create_new(true).open(&path) {
+            Ok(mut f) => {
+                f.write_all(bytes)?;
+                return Ok(path);
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(e),
+        }
+    }
+    Err(std::io::Error::other(format!("too many files named like {name}")))
+}
+
 fn download_images(
     ctx: &Ctx,
     markdown: &str,
@@ -199,12 +217,8 @@ fn download_images(
             None => {
                 std::fs::create_dir_all(dir)?;
                 let name = url.split(['?', '#']).next().unwrap_or("").rsplit('/').next().unwrap_or("");
-                let name =
-                    if name.is_empty() || name == "." || name == ".." { "image".to_string() } else { name.to_string() };
-                let mut path = dir.join(&name);
-                if done.iter().any(|(_, p)| *p == path) {
-                    path = dir.join(format!("{}-{name}", done.len() + 1));
-                }
+                let name = name.replace(['\\', ':'], "_");
+                let name = if name.is_empty() || name == "." || name == ".." { "image".to_string() } else { name };
                 let bytes = match ctx.api.download(url) {
                     Ok(b) => b,
                     Err(e) => {
@@ -212,7 +226,13 @@ fn download_images(
                         continue;
                     }
                 };
-                std::fs::write(&path, bytes)?;
+                let path = match write_new_file(dir, &name, &bytes) {
+                    Ok(p) => p,
+                    Err(e) => {
+                        eprintln!("warning: image not saved in {}, link kept: {e}", dir.display());
+                        continue;
+                    }
+                };
                 done.push((url.to_string(), path.clone()));
                 path
             }
@@ -824,5 +844,42 @@ mod tests {
         let local = dir.path().join("shot.png");
         assert_eq!(std::fs::read(&local).unwrap(), b"PNGDATA");
         assert!(out.contains(&format!("![shot]({})", local.display())), "{out}");
+    }
+
+    #[test]
+    fn download_images_never_overwrites_a_file() {
+        let dir = tempfile::TempDir::new().unwrap();
+        std::fs::write(dir.path().join("shot.png"), b"MINE").unwrap();
+        let fake = FakeTransport::new();
+        let mut task: Value = serde_json::from_str(&task_json()).unwrap();
+        task["markdown_description"] = json!("![shot](https://files.example.com/a/shot.png)");
+        fake.on(Method::Get, "/task/86abc1234?", 200, &task.to_string());
+        fake.on(Method::Get, "files.example.com/a/shot.png", 200, "PNGDATA");
+        let (ctx, _d) = ctx(&fake, OutputFormat::Text);
+        let mut a = view_args("86abc1234");
+        a.no_comments = true;
+        a.download_images = Some(dir.path().to_path_buf());
+        let out = view(&ctx, &a).unwrap();
+        assert_eq!(std::fs::read(dir.path().join("shot.png")).unwrap(), b"MINE");
+        let local = dir.path().join("1-shot.png");
+        assert_eq!(std::fs::read(&local).unwrap(), b"PNGDATA");
+        assert!(out.contains(&format!("![shot]({})", local.display())), "{out}");
+    }
+
+    #[test]
+    fn unwritable_image_keeps_the_link() {
+        let dir = tempfile::TempDir::new().unwrap();
+        let fake = FakeTransport::new();
+        let mut task: Value = serde_json::from_str(&task_json()).unwrap();
+        let long = "a".repeat(300);
+        task["markdown_description"] = json!(format!("![x](https://files.example.com/{long}.png)"));
+        fake.on(Method::Get, "/task/86abc1234?", 200, &task.to_string());
+        fake.on(Method::Get, "files.example.com/", 200, "PNGDATA");
+        let (ctx, _d) = ctx(&fake, OutputFormat::Text);
+        let mut a = view_args("86abc1234");
+        a.no_comments = true;
+        a.download_images = Some(dir.path().to_path_buf());
+        let out = view(&ctx, &a).unwrap();
+        assert!(out.contains("](https://files.example.com/"), "{out}");
     }
 }

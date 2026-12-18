@@ -75,7 +75,9 @@ pub fn value_body(field: &Value, raw: &str, members: &dyn Fn() -> Result<Vec<Mem
     let raw_t = raw.trim();
     let value = match kind {
         "text" | "short_text" | "email" | "url" | "phone" => json!(raw),
-        "number" | "currency" => json!(raw_t.replace(',', ".").parse::<f64>().map_err(|_| bad("a number"))?),
+        "number" | "currency" => {
+            json!(raw_t.replace(',', ".").parse::<f64>().ok().filter(|n| n.is_finite()).ok_or_else(|| bad("a number"))?)
+        }
         "checkbox" => match normalize(raw_t).as_str() {
             "true" | "yes" | "oui" | "1" | "x" => json!(true),
             "false" | "no" | "non" | "0" | "" => json!(false),
@@ -330,8 +332,16 @@ mod tests {
     fn bad_values_are_usage_errors() {
         let f = fields();
         let body = |k: &str, v: &str| value_body(find_field(&f, k).unwrap(), v, &members);
-        for (k, v) in [("Count", "abc"), ("Done", "maybe"), ("Sub-project", "Nope"), ("Score", "9"), ("PROGRESS", "1")]
-        {
+        for (k, v) in [
+            ("Count", "abc"),
+            ("Count", "NaN"),
+            ("Count", "inf"),
+            ("Count", "1e999"),
+            ("Done", "maybe"),
+            ("Sub-project", "Nope"),
+            ("Score", "9"),
+            ("PROGRESS", "1"),
+        ] {
             assert!(matches!(body(k, v), Err(CliError::Usage(_))), "{k}={v}");
         }
         assert!(body("Sub-project", "Nope").unwrap_err().to_string().contains("Billing"));

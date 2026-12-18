@@ -315,9 +315,14 @@ impl Api {
         let headers =
             if is_clickup_host(url) { vec![("Authorization".into(), self.auth.token.clone())] } else { Vec::new() };
         let req = Request { method: Method::Get, url: url.to_string(), headers, body: None };
-        let resp = self.transport.send(&req).map_err(|e| CliError::Other(format!("download failed: {e}")))?;
+        // Attachment URLs carry a signature in their query: keep it out of messages.
+        let shown = url.split(['?', '#']).next().unwrap_or(url);
+        let resp = self
+            .transport
+            .send(&req)
+            .map_err(|e| CliError::Other(format!("download of {shown} failed: {}", e.replace(url, shown))))?;
         if !(200..300).contains(&resp.status) {
-            return Err(CliError::Other(format!("download of {url} failed: HTTP {}", resp.status)));
+            return Err(CliError::Other(format!("download of {shown} failed: HTTP {}", resp.status)));
         }
         Ok(resp.body)
     }
@@ -682,5 +687,15 @@ mod tests {
         let fake = FakeTransport::new();
         let err = fake.api().get("user", &[]).unwrap_err();
         assert_eq!(err.exit_code(), 1);
+    }
+
+    #[test]
+    fn failed_download_hides_the_signed_query() {
+        let fake = FakeTransport::new();
+        fake.on(Method::Get, "a.png?authz_token=SECRET", 404, "");
+        let err =
+            fake.api().download("https://t1.p.clickup-attachments.com/t1/x/a.png?authz_token=SECRET").unwrap_err();
+        assert!(!err.to_string().contains("SECRET"), "{err}");
+        assert!(err.to_string().contains("a.png"), "{err}");
     }
 }

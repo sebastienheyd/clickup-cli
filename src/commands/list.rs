@@ -136,6 +136,9 @@ pub fn update(
     if body.is_some() == append.is_some() {
         return Err(CliError::Usage("give either --body/--body-file or --append/--append-file".into()));
     }
+    if body.or(append).is_some_and(|t| t.trim().is_empty()) {
+        return Err(CliError::Usage("the new text is empty: nothing was changed".into()));
+    }
     let id = parse_list_id(list)?;
     let data = ctx.api.get(&format!("list/{id}"), &[("include_markdown_description", "true".into())])?;
     let s = |k: &str| data.get(k).and_then(Value::as_str).unwrap_or("").to_string();
@@ -314,5 +317,16 @@ mod tests {
             serde_json::from_str(&view(&ctx, "https://app.clickup.com/9999999/v/li/901200000001").unwrap()).unwrap();
         assert_eq!(out["id"], "901200000001");
         assert_eq!(out["space_tags"], json!([{"name":"backend"},{"name":"bug"}]));
+    }
+
+    #[test]
+    fn update_refuses_an_empty_text() {
+        let fake = FakeTransport::new();
+        let (ctx, _d) = ctx(&fake, OutputFormat::Text);
+        for (body, append) in [(Some("  "), None), (None, Some("\n"))] {
+            let err = update(&ctx, "901200000001", body, append, "2026-12-18").unwrap_err();
+            assert!(matches!(err, CliError::Usage(_)), "{err}");
+        }
+        assert!(fake.requests().is_empty());
     }
 }

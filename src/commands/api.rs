@@ -110,6 +110,8 @@ pub const MAX_PAGES: usize = 100;
 fn paginate(api: &Api, path: &str, query: Vec<(&str, String)>, headers: &[(String, String)]) -> Result<Outcome> {
     let mut merged: Option<Value> = None;
     let mut cursor: Option<String> = None;
+    let mut previous: Option<Vec<Value>> = None;
+    let mut complete = false;
     for page in 0..MAX_PAGES {
         let mut q = query.clone();
         match &cursor {
@@ -130,6 +132,12 @@ fn paginate(api: &Api, path: &str, query: Vec<(&str, String)>, headers: &[(Strin
         let items = key.as_ref().and_then(|k| value.get(k)).and_then(Value::as_array).cloned().unwrap_or_default();
         let next = value.get("next_cursor").and_then(Value::as_str).filter(|c| !c.is_empty()).map(str::to_string);
         let last = value.get("last_page") == Some(&Value::Bool(true));
+        // An endpoint that ignores `page` answers the same page again: stop there.
+        if next.is_none() && !items.is_empty() && previous.as_ref() == Some(&items) {
+            complete = true;
+            break;
+        }
+        previous = Some(items.clone());
         match (&mut merged, &key) {
             (Some(m), Some(k)) => {
                 if let Some(Value::Array(all)) = m.get_mut(k) {
@@ -146,11 +154,17 @@ fn paginate(api: &Api, path: &str, query: Vec<(&str, String)>, headers: &[(Strin
         };
         cursor = next;
         if done {
+            complete = true;
             break;
         }
     }
+    if !complete {
+        eprintln!("warning: stopped after {MAX_PAGES} pages: the result is incomplete");
+    }
     let mut merged = merged.unwrap_or(Value::Null);
-    if let Some(o) = merged.as_object_mut() {
+    if let Some(o) = merged.as_object_mut()
+        && complete
+    {
         o.remove("next_cursor");
         if o.contains_key("last_page") {
             o.insert("last_page".into(), Value::Bool(true));
@@ -251,6 +265,37 @@ mod tests {
         a.raw_fields = vec!["parent_id=9".into()];
         let v: Value = serde_json::from_str(&run(&fake.api(), &a).unwrap().stdout).unwrap();
         assert_eq!(v["docs"].as_array().unwrap().len(), 2);
+    }
+
+    #[test]
+    fn paginate_stops_when_the_endpoint_ignores_pages() {
+        let fake = FakeTransport::new();
+        let same = r#"{"folders":[{"id":"f1"},{"id":"f2"}]}"#;
+        fake.on(Method::Get, "page=0", 200, same);
+        fake.on(Method::Get, "page=1", 200, same);
+        let mut a = args("space/1/folder");
+        a.paginate = true;
+        let v: Value = serde_json::from_str(&run(&fake.api(), &a).unwrap().stdout).unwrap();
+        assert_eq!(v["folders"].as_array().unwrap().len(), 2);
+        assert_eq!(fake.requests().len(), 2);
+    }
+
+    #[test]
+    fn paginate_does_not_claim_completeness_at_the_page_limit() {
+        let fake = FakeTransport::new();
+        for p in 0..MAX_PAGES {
+            fake.on(
+                Method::Get,
+                &format!("page={p}"),
+                200,
+                &format!(r#"{{"tasks":[{{"id":"t{p}"}}],"last_page":false}}"#),
+            );
+        }
+        let mut a = args("list/1/task");
+        a.paginate = true;
+        let v: Value = serde_json::from_str(&run(&fake.api(), &a).unwrap().stdout).unwrap();
+        assert_eq!(v["tasks"].as_array().unwrap().len(), MAX_PAGES);
+        assert_eq!(v["last_page"], false);
     }
 
     #[test]

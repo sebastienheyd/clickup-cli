@@ -252,8 +252,11 @@ pub fn update(ctx: &Ctx, args: &UpdateArgs, today: &str) -> Result<(String, Stri
     }
     if ctx.json() {
         // The PUT answer does not reflect tags and relations changed by other calls.
-        let relations =
-            !args.tags.is_empty() || !args.waiting_on.is_empty() || !args.blocking.is_empty() || !args.links.is_empty();
+        let relations = !args.tags.is_empty()
+            || !args.waiting_on.is_empty()
+            || !args.blocking.is_empty()
+            || !args.links.is_empty()
+            || !field_changes.is_empty();
         let fresh = match updated {
             Some(u) if !relations && !u.is_null() => u,
             // The update is done: a failed read-back is a warning, not an error.
@@ -326,6 +329,26 @@ mod tests {
         assert_eq!(fake.bodies(Method::Post), vec![json!({"value": "o1"})]);
         assert!(out.contains("changed: custom fields (Sub-project, Notes)"), "{out}");
         assert_eq!(err, "");
+    }
+
+    #[test]
+    fn json_is_read_back_after_field_changes() {
+        let fake = fake_with_fields();
+        fake.on(Method::Put, "/task/86abc1234", 200, r#"{"id":"86abc1234","name":"New","custom_fields":[]}"#);
+        fake.on(Method::Post, "/task/86abc1234/field/f-drop", 200, "{}");
+        fake.on(
+            Method::Get,
+            "/v2/task/86abc1234",
+            200,
+            r#"{"id":"86abc1234","custom_fields":[{"id":"f-drop","value":0}]}"#,
+        );
+        let (ctx, _d) = ctx(&fake, OutputFormat::Json);
+        let mut a = args();
+        a.name = Some("New".into());
+        a.fields = vec!["Sub-project=Billing".into()];
+        let (out, _) = update(&ctx, &a, "2026-12-18").unwrap();
+        let v: Value = serde_json::from_str(&out).unwrap();
+        assert_eq!(v["custom_fields"][0]["value"], 0, "{out}");
     }
 
     #[test]

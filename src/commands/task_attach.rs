@@ -3,7 +3,7 @@
 use super::{Ctx, to_json};
 use crate::error::{CliError, Result};
 use crate::ids::{parse_task_ref, resolve_internal_id, task_url};
-use serde_json::Value;
+use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
 
 /// The MIME type sent for a file, from its extension.
@@ -42,11 +42,20 @@ fn markdown(name: &str, url: &str, is_image: bool) -> String {
 
 /// The error of a failed upload, with the uploads that already went through.
 fn with_done(err: CliError, file: &str, done: &[(String, String)]) -> CliError {
-    if done.is_empty() {
+    // A network failure or a timeout leaves the upload's fate unknown.
+    let unknown = matches!(&err, CliError::Other(m) if m.starts_with("request to ClickUp failed"));
+    if done.is_empty() && !unknown {
         return err;
     }
-    let already: Vec<String> = done.iter().map(|(n, u)| format!("{n} ({u})")).collect();
-    let note = format!(" — {file} was not attached; already attached: {}", already.join(", "));
+    let mut note = if unknown {
+        format!(" — {file} may have been attached: check the task before retrying")
+    } else {
+        format!(" — {file} was not attached")
+    };
+    if !done.is_empty() {
+        let already: Vec<String> = done.iter().map(|(n, u)| format!("{n} ({u})")).collect();
+        note.push_str(&format!("; already attached: {}", already.join(", ")));
+    }
     match err {
         CliError::Api { status, ecode, message } => CliError::Api { status, ecode, message: message + &note },
         CliError::Usage(m) => CliError::Usage(m + &note),
@@ -64,28 +73,36 @@ pub fn attach(ctx: &Ctx, task: &str, files: &[PathBuf]) -> Result<String> {
     if files.is_empty() {
         return Err(CliError::Usage("give at least one file to attach".into()));
     }
-    // Every file is read before the first upload: a bad path attaches nothing.
-    let mut contents = Vec::with_capacity(files.len());
+    let r = parse_task_ref(task)?;
+    // Every file is checked before the first upload: a bad path attaches nothing.
     for path in files {
-        if !path.is_file() {
-            return Err(CliError::Usage(format!("{} is not a file", path.display())));
+        let meta = std::fs::metadata(path).ok().filter(|m| m.is_file());
+        match meta {
+            None => return Err(CliError::Usage(format!("{} is not a file", path.display()))),
+            Some(m) if m.len() == 0 => {
+                return Err(CliError::Usage(format!("{} is empty: ClickUp refuses empty files", path.display())));
+            }
+            Some(_) => {}
         }
-        let bytes = std::fs::read(path).map_err(|e| CliError::Usage(format!("cannot read {}: {e}", path.display())))?;
-        if bytes.is_empty() {
-            return Err(CliError::Usage(format!("{} is empty: ClickUp refuses empty files", path.display())));
-        }
-        contents.push((file_name(path), content_type(path), bytes));
     }
-    let task_id = resolve_internal_id(&ctx.api, &parse_task_ref(task)?)?;
+    let task_id = resolve_internal_id(&ctx.api, &r)?;
     let mut done: Vec<(String, String)> = Vec::new();
     let mut results = Vec::new();
-    for (name, mime, bytes) in &contents {
-        let mut resp = ctx
+    for path in files {
+        let (name, mime) = (file_name(path), content_type(path));
+        // Read one file at a time: only one is held in memory.
+        let bytes = std::fs::read(path)
+            .map_err(|e| with_done(CliError::Usage(format!("cannot read {}: {e}", path.display())), &name, &done))?;
+        let resp = ctx
             .api
-            .post_file(&format!("task/{task_id}/attachment"), "attachment", name, mime, bytes)
-            .map_err(|e| with_done(e, name, &done))?;
+            .post_file(&format!("task/{task_id}/attachment"), "attachment", &name, mime, &bytes)
+            .map_err(|e| with_done(e, &name, &done))?;
+        let mut resp = if resp.is_object() { resp } else { json!({ "response": resp }) };
         let url = resp.get("url").and_then(Value::as_str).unwrap_or("").to_string();
-        let md = markdown(name, &url, mime.starts_with("image/"));
+        if url.is_empty() {
+            eprintln!("warning: ClickUp gave no URL for {name}: check the task's attachments");
+        }
+        let md = markdown(&name, &url, mime.starts_with("image/"));
         resp["markdown"] = Value::String(md.clone());
         done.push((name.clone(), url));
         results.push((md, resp));
@@ -198,5 +215,25 @@ mod tests {
         let err = attach(&ctx, "86abc1234", &files).unwrap_err();
         let msg = err.to_string();
         assert!(msg.contains("b.png") && msg.contains("already attached: a.png (https://u/a.png)"), "{msg}");
+    }
+
+    #[test]
+    fn network_failure_says_the_upload_may_have_gone_through() {
+        let fake = FakeTransport::new();
+        fake.on(Method::Post, "/task/86abc1234/attachment", 0, "connection reset");
+        let (ctx, dir) = ctx(&fake, OutputFormat::Text);
+        let files = [file(dir.path(), "a.png", b"x")];
+        let msg = attach(&ctx, "86abc1234", &files).unwrap_err().to_string();
+        assert!(msg.contains("a.png may have been attached: check the task before retrying"), "{msg}");
+    }
+
+    #[test]
+    fn unexpected_answer_does_not_panic() {
+        let fake = FakeTransport::new();
+        fake.on(Method::Post, "/task/86abc1234/attachment", 200, "[]");
+        let (ctx, dir) = ctx(&fake, OutputFormat::Text);
+        let files = [file(dir.path(), "a.png", b"x")];
+        let out = attach(&ctx, "86abc1234", &files).unwrap();
+        assert!(out.contains("a.png"), "{out}");
     }
 }

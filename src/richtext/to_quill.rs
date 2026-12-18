@@ -161,7 +161,9 @@ impl Writer<'_> {
                                     self.out.push(newline(attrs));
                                 }
                                 Block::List { .. } => self.blocks(std::slice::from_ref(child), depth + 1)?,
-                                _ => {}
+                                // Code, quotes, tables… are written as their own blocks
+                                // rather than dropped (clickup-mcp drops them).
+                                _ => self.blocks(std::slice::from_ref(child), depth)?,
                             }
                         }
                     }
@@ -346,5 +348,13 @@ mod tests {
         let fragments = to_quill(&format!("![]({url})"), &attachments).unwrap();
         assert_eq!(fragments[0]["text"], "x.png");
         assert!(fragments[0].get("attributes").is_none());
+    }
+
+    #[test]
+    fn code_inside_a_list_item_is_kept() {
+        let out = to_quill("- Install:\n\n  ```sh\n  npm install\n  ```\n- Done\n", &HashMap::new()).unwrap();
+        let text: String = out.iter().filter_map(|f| f.get("text").and_then(Value::as_str)).collect();
+        assert!(text.contains("npm install"), "{out:?}");
+        assert!(out.iter().any(|f| f.pointer("/attributes/code-block").is_some()), "{out:?}");
     }
 }

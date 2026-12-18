@@ -26,7 +26,25 @@ pub fn delete(ctx: &Ctx, task: &str, confirm: &dyn Fn(&str) -> Result<()>) -> Re
             me.id
         )));
     }
-    let subtasks = found.get("subtasks").and_then(Value::as_array).map_or(0, Vec::len);
+    let subs = found.get("subtasks").and_then(Value::as_array).cloned().unwrap_or_default();
+    // ClickUp deletes the subtasks with their parent: each one must be yours too.
+    let others: Vec<String> = subs
+        .iter()
+        .filter(|t| id_string(t.pointer("/creator/id")) != me.id.to_string())
+        .map(|t| {
+            let g = |p: &str| t.pointer(p).and_then(Value::as_str).unwrap_or("").to_string();
+            let who = g("/creator/username");
+            let who = if who.is_empty() { "unknown creator".to_string() } else { who };
+            format!("{} \"{}\" ({who})", id_string(t.get("id")), g("/name"))
+        })
+        .collect();
+    if !others.is_empty() {
+        return Err(CliError::Usage(format!(
+            "{label} has subtasks you did not create, which would be deleted with it: {}; nothing was deleted",
+            others.join(", ")
+        )));
+    }
+    let subtasks = subs.len();
     let what = format!(
         "{label} \"{}\" (list {}){}",
         s("/name"),
@@ -53,15 +71,21 @@ mod tests {
     use crate::output::OutputFormat;
     use serde_json::json;
 
-    fn task_json(creator: u64) -> String {
+    fn task_json(creator: u64, sub_creator: u64) -> String {
         json!({"id": "86abc1234", "custom_id": "PROJ-1", "name": "Old test", "creator": {"id": creator, "username": "Me"},
-               "list": {"id": "901", "name": "Tools"}, "subtasks": [{"id": "s1"}, {"id": "s2"}]})
+               "list": {"id": "901", "name": "Tools"},
+               "subtasks": [{"id": "s1", "creator": {"id": creator}},
+                            {"id": "s2", "name": "Colleague's", "creator": {"id": sub_creator, "username": "Jane"}}]})
         .to_string()
     }
 
     fn fake_for(creator: u64) -> FakeTransport {
+        fake_with(creator, creator)
+    }
+
+    fn fake_with(creator: u64, sub_creator: u64) -> FakeTransport {
         let fake = FakeTransport::new();
-        fake.on(Method::Get, "/task/PROJ-1?custom_task_ids=true", 200, &task_json(creator));
+        fake.on(Method::Get, "/task/PROJ-1?custom_task_ids=true", 200, &task_json(creator, sub_creator));
         fake.on(Method::Get, "/v2/user", 200, r#"{"user":{"id":42,"username":"Me"}}"#);
         fake
     }
@@ -91,6 +115,16 @@ mod tests {
         let err = delete(&ctx, "PROJ-1", &|_| Ok(())).unwrap_err();
         assert_eq!(err.exit_code(), 2);
         assert!(err.to_string().contains("created by Me (user_id: 7)"), "{err}");
+        assert!(fake.requests().iter().all(|r| r.method != Method::Delete));
+    }
+
+    #[test]
+    fn refuses_when_a_subtask_was_created_by_someone_else() {
+        let fake = fake_with(42, 7);
+        let (ctx, _d) = ctx(&fake, OutputFormat::Text);
+        let err = delete(&ctx, "PROJ-1", &|_| Ok(())).unwrap_err();
+        assert_eq!(err.exit_code(), 2);
+        assert!(err.to_string().contains("s2 \"Colleague's\" (Jane)"), "{err}");
         assert!(fake.requests().iter().all(|r| r.method != Method::Delete));
     }
 

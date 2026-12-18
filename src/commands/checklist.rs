@@ -29,6 +29,10 @@ struct Found {
 
 fn collect_items(checklist_id: &str, items: &[Value], out: &mut Vec<Found>) {
     for item in items {
+        let id = id_string(item.get("id"));
+        if out.iter().any(|f| id_string(f.item.get("id")) == id) {
+            continue;
+        }
         out.push(Found { checklist_id: checklist_id.to_string(), item: item.clone() });
         let children = item.get("children").and_then(Value::as_array).cloned().unwrap_or_default();
         collect_items(checklist_id, &children, out);
@@ -56,6 +60,8 @@ fn find_items(task: &Value, wanted: &[String]) -> Result<Vec<Found>> {
             by_id
         };
         match matches.as_slice() {
+            // The same item named twice (by id and by name) is changed once.
+            [one] if found.iter().any(|f: &Found| f.item.get("id") == one.item.get("id")) => {}
             [one] => found.push(Found { checklist_id: one.checklist_id.clone(), item: one.item.clone() }),
             [] => {
                 return Err(CliError::Usage(format!(
@@ -77,6 +83,16 @@ fn find_items(task: &Value, wanted: &[String]) -> Result<Vec<Found>> {
     Ok(found)
 }
 
+/// Ids of every sub-item of `item`, at any depth.
+fn descendant_ids(item: &Value) -> Vec<String> {
+    let mut out = Vec::new();
+    for child in item.get("children").and_then(Value::as_array).into_iter().flatten() {
+        out.push(id_string(child.get("id")));
+        out.extend(descendant_ids(child));
+    }
+    out
+}
+
 fn label(item: &Value) -> String {
     format!("{} (item_id: {})", name_of(item), id_string(item.get("id")))
 }
@@ -90,10 +106,21 @@ pub fn add(ctx: &Ctx, task: &str, checklist: Option<&str>, items: &[String]) -> 
     let (task_id, t) = load(ctx, task)?;
     let checklists = t.get("checklists").and_then(Value::as_array).cloned().unwrap_or_default();
     let existing = match checklist {
-        Some(key) => checklists
-            .iter()
-            .find(|c| id_string(c.get("id")) == key.trim() || normalize(&name_of(c)) == normalize(key))
-            .cloned(),
+        Some(key) => {
+            let matches: Vec<&Value> = checklists
+                .iter()
+                .filter(|c| id_string(c.get("id")) == key.trim() || normalize(&name_of(c)) == normalize(key))
+                .collect();
+            if matches.len() > 1 {
+                return Err(CliError::Usage(format!(
+                    "{} checklists are named \"{}\": use the checklist_id ({})",
+                    matches.len(),
+                    key.trim(),
+                    matches.iter().map(|c| id_string(c.get("id"))).collect::<Vec<_>>().join(", ")
+                )));
+            }
+            matches.first().map(|c| (*c).clone())
+        }
         None => match checklists.as_slice() {
             [] => None,
             [one] => Some(one.clone()),
@@ -169,6 +196,9 @@ pub fn set_resolved(ctx: &Ctx, task: &str, items: &[String], resolved: bool) -> 
 pub fn remove(ctx: &Ctx, task: &str, items: &[String], confirm: &dyn Fn(&str) -> Result<()>) -> Result<String> {
     let (task_id, t) = load(ctx, task)?;
     let found = find_items(&t, items)?;
+    // A sub-item goes with its parent: deleting it again would fail.
+    let inside: Vec<String> = found.iter().flat_map(|f| descendant_ids(&f.item)).collect();
+    let found: Vec<Found> = found.into_iter().filter(|f| !inside.contains(&id_string(f.item.get("id")))).collect();
     let described: Vec<String> = found
         .iter()
         .map(|f| {
@@ -299,6 +329,31 @@ mod tests {
         })
         .unwrap();
         assert_eq!(out, "Removed: Docs (item_id: i2)\n");
+    }
+
+    #[test]
+    fn remove_skips_items_deleted_with_their_parent() {
+        let fake = FakeTransport::new();
+        fake.on(Method::Get, "/task/86abc1234", 200, &task(acceptance()));
+        fake.on(Method::Delete, "/checklist/c1/checklist_item/i2", 200, "{}");
+        let (ctx, _d) = ctx(&fake, OutputFormat::Text);
+        let out = remove(&ctx, "86abc1234", &["README".into(), "Docs".into(), "i2".into()], &|_| Ok(())).unwrap();
+        let deletes: Vec<String> =
+            fake.requests().into_iter().filter(|r| r.method == Method::Delete).map(|r| r.url).collect();
+        assert_eq!(deletes.len(), 1, "{deletes:?}");
+        assert_eq!(out, "Removed: Docs (item_id: i2)\n");
+    }
+
+    #[test]
+    fn add_refuses_an_ambiguous_checklist_name() {
+        let fake = FakeTransport::new();
+        let two = json!([{"id": "c1", "name": "Todo", "items": []}, {"id": "c2", "name": "todo", "items": []}]);
+        fake.on(Method::Get, "/task/86abc1234", 200, &task(two));
+        let (ctx, _d) = ctx(&fake, OutputFormat::Text);
+        let err = add(&ctx, "86abc1234", Some("TODO"), &["A".into()]).unwrap_err();
+        assert!(matches!(err, CliError::Usage(_)), "{err}");
+        assert!(err.to_string().contains("c1, c2"), "{err}");
+        assert!(fake.requests().iter().all(|r| r.method == Method::Get));
     }
 
     #[test]
