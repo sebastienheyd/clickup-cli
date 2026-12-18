@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## Unreleased
 
+## [0.1.0] - 2026-12-18
+
 ### Added
 
 - `auth login`, `auth status`, `auth token`: personal API token stored in
@@ -44,3 +46,5 @@ All notable changes to this project are documented here. The format follows
 - Prebuilt binaries for Linux (x86_64 and ARM64, static) and macOS (Apple
   Silicon and Intel), attached to each GitHub release, and `install.sh` to
   download, check and install the right one.
+
+[0.1.0]: https://github.com/sebastienheyd/clickup-cli/releases/tag/v0.1.0
