@@ -314,7 +314,9 @@ its input under `tests/fixtures/richtext` and run
 
 1. Set the new version in `Cargo.toml` and run `cargo build` to update
    `Cargo.lock`.
-2. In `CHANGELOG.md`, rename `## Unreleased` to `## [X.Y.Z] - YYYY-MM-DD`:
+2. In `CHANGELOG.md`, move the entries of `## Unreleased` under a new
+   `## [X.Y.Z] - YYYY-MM-DD` heading, and add its link at the bottom
+   (`[X.Y.Z]: https://github.com/sebastienheyd/clickup-cli/releases/tag/vX.Y.Z`):
    this section becomes the release notes.
 3. Commit, then tag and push: `git tag vX.Y.Z && git push origin main vX.Y.Z`.
 
