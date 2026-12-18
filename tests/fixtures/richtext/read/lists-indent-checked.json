@@ -1,0 +1,13 @@
+[
+  {"text": "Top bullet", "attributes": {}},
+  {"text": "\n", "attributes": {"list": {"list": "bullet"}}},
+  {"text": "Nested ordered", "attributes": {}},
+  {"text": "\n", "attributes": {"list": {"list": "ordered"}, "indent": 1}},
+  {"text": "Deep ", "attributes": {}},
+  {"text": "bold", "attributes": {"bold": true}},
+  {"text": "\n", "attributes": {"list": {"list": "bullet"}, "indent": 2}},
+  {"text": "Todo", "attributes": {}},
+  {"text": "\n", "attributes": {"list": {"list": "unchecked"}}},
+  {"text": "Done", "attributes": {}},
+  {"text": "\n", "attributes": {"list": {"list": "checked"}}}
+]

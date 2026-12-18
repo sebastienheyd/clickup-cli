@@ -1,0 +1,10 @@
+[
+  {"text": "Big title", "attributes": {}},
+  {"text": "\n", "attributes": {"header": 1}},
+  {"text": "Sub ", "attributes": {}},
+  {"text": "title", "attributes": {"italic": true}},
+  {"text": "\n", "attributes": {"header": 3}},
+  {"text": "Quoted words", "attributes": {}},
+  {"text": "\n", "attributes": {"blockquote": {}}},
+  {"text": "Normal line", "attributes": {}}
+]

@@ -1,0 +1,103 @@
+[
+  {
+    "text": "Hello ",
+    "attributes": {}
+  },
+  {
+    "type": "tag",
+    "text": "@Jane Roe",
+    "user": {
+      "id": 987654
+    }
+  },
+  {
+    "text": ",",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "The VAT amount was rounded to the euro instead of the cent.",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "Fix applied:",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "rounding to the cent in the billing service",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      }
+    }
+  },
+  {
+    "text": "new test on amounts with decimals",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      }
+    }
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "To check in staging on an invoice with a discount: ",
+    "attributes": {}
+  },
+  {
+    "type": "task_mention",
+    "task_mention": {
+      "task_id": "86xyz9876"
+    }
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "$total = round($amount, 2);",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "php"
+      }
+    }
+  }
+]

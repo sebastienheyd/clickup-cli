@@ -1,0 +1,62 @@
+[
+  {
+    "text": "| Name     | Value | Note      |",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "plain"
+      }
+    }
+  },
+  {
+    "text": "| -------- | ----- | --------- |",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "plain"
+      }
+    }
+  },
+  {
+    "text": "| alpha    | 1     | a \\| pipe |",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "plain"
+      }
+    }
+  },
+  {
+    "text": "| **beta** | 22    | `code`    |",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "plain"
+      }
+    }
+  },
+  {
+    "text": "| gamma    |       |           |",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "plain"
+      }
+    }
+  }
+]

@@ -1,0 +1,9 @@
+[
+  {"text": "Hello ", "attributes": {}},
+  {"type": "tag", "text": "@Jean Dupont", "user": {"id": 123456, "username": "Jean Dupont", "email": "jean@example.com"}},
+  {"text": ", and ", "attributes": {}},
+  {"type": "tag", "user": {"id": 42, "username": "Ann [ops]"}},
+  {"text": " and a plain ", "attributes": {}},
+  {"type": "tag", "text": "#hashtag"},
+  {"text": ".", "attributes": {}}
+]

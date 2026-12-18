@@ -1,0 +1,38 @@
+[
+  {
+    "text": "to do",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "unchecked"
+      }
+    }
+  },
+  {
+    "text": "done",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "checked"
+      }
+    }
+  },
+  {
+    "text": "plain",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      }
+    }
+  }
+]

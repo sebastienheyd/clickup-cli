@@ -1,0 +1,44 @@
+[
+  {
+    "text": "first item",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      }
+    }
+  },
+  {
+    "text": "second ",
+    "attributes": {}
+  },
+  {
+    "text": "item",
+    "attributes": {
+      "bold": true
+    }
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      }
+    }
+  },
+  {
+    "text": "third item",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      }
+    }
+  }
+]

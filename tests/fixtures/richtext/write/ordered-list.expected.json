@@ -1,0 +1,38 @@
+[
+  {
+    "text": "one",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "ordered"
+      }
+    }
+  },
+  {
+    "text": "two",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "ordered"
+      }
+    }
+  },
+  {
+    "text": "three",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "ordered"
+      }
+    }
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "text": "loose one",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      }
+    }
+  },
+  {
+    "text": "loose two",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      }
+    }
+  },
+  {
+    "text": "with a second paragraph",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      }
+    }
+  },
+  {
+    "text": "loose three",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      }
+    }
+  }
+]

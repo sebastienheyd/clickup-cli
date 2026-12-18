@@ -1,0 +1,1 @@
+Hello [@Jean Dupont](#user_mention#123456), and [@Ann \[ops\]](#user_mention#42) and a plain #hashtag.

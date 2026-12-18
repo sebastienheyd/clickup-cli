@@ -1,0 +1,34 @@
+[
+  {
+    "text": "Some ",
+    "attributes": {}
+  },
+  {
+    "text": "<span>",
+    "attributes": {}
+  },
+  {
+    "text": "inline html",
+    "attributes": {}
+  },
+  {
+    "text": "</span>",
+    "attributes": {}
+  },
+  {
+    "text": " text.",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "<div>\nblock html\n</div>",
+    "attributes": {}
+  },
+  {
+    "text": "End.",
+    "attributes": {}
+  }
+]

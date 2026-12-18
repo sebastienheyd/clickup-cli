@@ -1,0 +1,78 @@
+[
+  {
+    "text": "level 0",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      }
+    }
+  },
+  {
+    "text": "level 1",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      },
+      "indent": 1
+    }
+  },
+  {
+    "text": "level 2",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      },
+      "indent": 2
+    }
+  },
+  {
+    "text": "back to 1",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      },
+      "indent": 1
+    }
+  },
+  {
+    "text": "level 0 again",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      }
+    }
+  },
+  {
+    "text": "ordered nested",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "ordered"
+      },
+      "indent": 1
+    }
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "text": "This is ",
+    "attributes": {}
+  },
+  {
+    "text": "removed",
+    "attributes": {
+      "strike": true
+    }
+  },
+  {
+    "text": " and ",
+    "attributes": {}
+  },
+  {
+    "text": "single tilde",
+    "attributes": {
+      "strike": true
+    }
+  },
+  {
+    "text": " text.",
+    "attributes": {}
+  }
+]

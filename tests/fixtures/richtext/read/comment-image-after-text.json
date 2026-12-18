@@ -1,0 +1,53 @@
+[
+  {
+    "text": "@Jane ROE",
+    "type": "tag",
+    "user": {
+      "id": 123456,
+      "username": "Jane ROE",
+      "email": "jane.roe@example.com",
+      "initials": "JR",
+      "profilePicture": null
+    }
+  },
+  {
+    "text": ", a second test comment, ",
+    "attributes": {}
+  },
+  {
+    "text": "edited",
+    "attributes": {
+      "bold": true
+    }
+  },
+  {
+    "text": ": the image is kept.",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "Test screenshot",
+    "type": "image",
+    "image": {
+      "id": "0f0f0f0f-0000-4000-8000-000000000001.png",
+      "url": "https://t9999999.p.clickup-attachments.com/t9999999/0f0f0f0f-0000-4000-8000-000000000001/clickup-cli-test.png",
+      "title": "Test screenshot",
+      "width": 120,
+      "height": 60,
+      "extension": "png",
+      "thumbnail_large": "https://t9999999.p.clickup-attachments.com/t9999999/0f0f0f0f-0000-4000-8000-000000000001/clickup-cli-test.png",
+      "thumbnail_small": "https://t9999999.p.clickup-attachments.com/t9999999/0f0f0f0f-0000-4000-8000-000000000001/0f0f0f0f-0000-4000-8000-000000000001_small.png",
+      "thumbnail_medium": "https://t9999999.p.clickup-attachments.com/t9999999/0f0f0f0f-0000-4000-8000-000000000001/clickup-cli-test.png"
+    },
+    "attributes": {
+      "alt": "Test screenshot"
+    }
+  }
+]

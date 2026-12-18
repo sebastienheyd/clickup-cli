@@ -1,0 +1,7 @@
+[
+  {"text": "Linked to ", "attributes": {}},
+  {"type": "task_mention", "task_mention": {"task_id": "86abc1234"}},
+  {"text": " and ", "attributes": {}},
+  {"type": "task_mention", "task_mention": {}},
+  {"text": ".", "attributes": {}}
+]

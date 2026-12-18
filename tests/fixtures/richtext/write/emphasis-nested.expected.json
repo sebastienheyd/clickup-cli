@@ -1,0 +1,80 @@
+[
+  {
+    "text": "Some ",
+    "attributes": {}
+  },
+  {
+    "text": "italic with ",
+    "attributes": {
+      "italic": true
+    }
+  },
+  {
+    "text": "bold inside",
+    "attributes": {
+      "italic": true,
+      "bold": true
+    }
+  },
+  {
+    "text": " it",
+    "attributes": {
+      "italic": true
+    }
+  },
+  {
+    "text": " and ",
+    "attributes": {}
+  },
+  {
+    "text": "bold with ",
+    "attributes": {
+      "bold": true
+    }
+  },
+  {
+    "text": "code",
+    "attributes": {
+      "bold": true,
+      "code": true
+    }
+  },
+  {
+    "text": " inside",
+    "attributes": {
+      "bold": true
+    }
+  },
+  {
+    "text": ".",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "underscore italic",
+    "attributes": {
+      "italic": true
+    }
+  },
+  {
+    "text": " and ",
+    "attributes": {}
+  },
+  {
+    "text": "underscore bold",
+    "attributes": {
+      "bold": true
+    }
+  },
+  {
+    "text": ".",
+    "attributes": {}
+  }
+]

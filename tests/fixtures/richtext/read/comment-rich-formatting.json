@@ -1,0 +1,240 @@
+[
+  {
+    "text": "Hello ",
+    "attributes": {}
+  },
+  {
+    "type": "tag",
+    "text": "@Jane ROE",
+    "user": {
+      "id": 123456,
+      "username": "Jane ROE",
+      "email": "jane.roe@example.com",
+      "initials": "JR",
+      "profilePicture": null
+    }
+  },
+  {
+    "text": ",",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "A test comment, ",
+    "attributes": {}
+  },
+  {
+    "text": "without images",
+    "attributes": {
+      "bold": true
+    }
+  },
+  {
+    "text": ", to check the formatting.",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "Formatting: ",
+    "attributes": {}
+  },
+  {
+    "text": "bold",
+    "attributes": {
+      "bold": true
+    }
+  },
+  {
+    "text": ", ",
+    "attributes": {}
+  },
+  {
+    "text": "italic",
+    "attributes": {
+      "italic": true
+    }
+  },
+  {
+    "text": ", ",
+    "attributes": {}
+  },
+  {
+    "text": "inline code",
+    "attributes": {
+      "code": true
+    }
+  },
+  {
+    "text": " and a link to a task: ",
+    "attributes": {}
+  },
+  {
+    "type": "task_mention",
+    "task_mention": {
+      "task_id": "86abc1234"
+    }
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "Nested list:",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "first item",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      }
+    }
+  },
+  {
+    "text": "sub-item",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      },
+      "indent": 1
+    }
+  },
+  {
+    "text": "second item",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "bullet"
+      }
+    }
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "step one",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "ordered"
+      }
+    }
+  },
+  {
+    "text": "step two",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "list": {
+        "list": "ordered"
+      }
+    }
+  },
+  {
+    "text": "clickup-cli task view PROJ-123 --comments 3",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "bash"
+      }
+    }
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "| Command      | Result   |",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "plain"
+      }
+    }
+  },
+  {
+    "text": "| ------------ | -------- |",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "plain"
+      }
+    }
+  },
+  {
+    "text": "| comment add  | posted   |",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "plain"
+      }
+    }
+  },
+  {
+    "text": "| comment edit | to do    |",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "plain"
+      }
+    }
+  }
+]

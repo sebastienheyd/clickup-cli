@@ -1,0 +1,46 @@
+[
+  {
+    "text": "See ",
+    "attributes": {}
+  },
+  {
+    "type": "task_mention",
+    "task_mention": {
+      "task_id": "86abc1234"
+    }
+  },
+  {
+    "text": ". Also ",
+    "attributes": {}
+  },
+  {
+    "text": "www.example.com/path",
+    "attributes": {
+      "link": "http://www.example.com/path"
+    }
+  },
+  {
+    "text": ", (",
+    "attributes": {}
+  },
+  {
+    "text": "https://example.com/a_(b)",
+    "attributes": {
+      "link": "https://example.com/a_(b)"
+    }
+  },
+  {
+    "text": ") and ",
+    "attributes": {}
+  },
+  {
+    "text": "http://x",
+    "attributes": {
+      "link": "http://x"
+    }
+  },
+  {
+    "text": ".",
+    "attributes": {}
+  }
+]

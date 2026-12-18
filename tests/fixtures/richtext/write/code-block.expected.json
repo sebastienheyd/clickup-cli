@@ -1,0 +1,86 @@
+[
+  {
+    "text": "Before:",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "fn main() {",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "rust"
+      }
+    }
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "rust"
+      }
+    }
+  },
+  {
+    "text": "    println!(\"hi\");",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "rust"
+      }
+    }
+  },
+  {
+    "text": "}",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "rust"
+      }
+    }
+  },
+  {
+    "text": "After.",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "indented code",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "plain"
+      }
+    }
+  },
+  {
+    "text": "second line",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "plain"
+      }
+    }
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "text": "Related: ",
+    "attributes": {}
+  },
+  {
+    "type": "task_mention",
+    "task_mention": {
+      "task_id": "86abc1234"
+    }
+  },
+  {
+    "text": " and ",
+    "attributes": {}
+  },
+  {
+    "type": "task_mention",
+    "task_mention": {
+      "task_id": "86abc5678"
+    }
+  },
+  {
+    "text": ".",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "Not a mention: ",
+    "attributes": {}
+  },
+  {
+    "text": "custom",
+    "attributes": {
+      "link": "https://app.clickup.com/t/9999999/PROJ-12"
+    }
+  },
+  {
+    "text": " and ",
+    "attributes": {}
+  },
+  {
+    "text": "deep",
+    "attributes": {
+      "link": "https://app.clickup.com/t/86abc1234?comment=1"
+    }
+  },
+  {
+    "text": ".",
+    "attributes": {}
+  }
+]

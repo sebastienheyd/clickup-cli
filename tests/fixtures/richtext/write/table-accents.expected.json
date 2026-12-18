@@ -1,0 +1,50 @@
+[
+  {
+    "text": "| Ticket | État      |",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "plain"
+      }
+    }
+  },
+  {
+    "text": "| ------ | --------- |",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "plain"
+      }
+    }
+  },
+  {
+    "text": "| Créé   | Déjà fait |",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "plain"
+      }
+    }
+  },
+  {
+    "text": "| Été    | Noël 🎄   |",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "plain"
+      }
+    }
+  }
+]

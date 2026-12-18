@@ -1,0 +1,51 @@
+[
+  {
+    "text": "Hello ",
+    "attributes": {}
+  },
+  {
+    "type": "tag",
+    "text": "@Jean Dupont",
+    "user": {
+      "id": 123456
+    }
+  },
+  {
+    "text": ", can you check?",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "Also ",
+    "attributes": {}
+  },
+  {
+    "type": "tag",
+    "text": "@42",
+    "user": {
+      "id": 42
+    }
+  },
+  {
+    "text": " and ",
+    "attributes": {}
+  },
+  {
+    "type": "tag",
+    "text": "@A[b]",
+    "user": {
+      "id": 7
+    }
+  },
+  {
+    "text": ".",
+    "attributes": {}
+  }
+]

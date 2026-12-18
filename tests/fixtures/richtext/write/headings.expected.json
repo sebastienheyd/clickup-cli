@@ -1,0 +1,56 @@
+[
+  {
+    "text": "Title",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "header": 1
+    }
+  },
+  {
+    "text": "Section ",
+    "attributes": {}
+  },
+  {
+    "text": "one",
+    "attributes": {
+      "italic": true
+    }
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "header": 2
+    }
+  },
+  {
+    "text": "Text under section.",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "Third level",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "header": 3
+    }
+  },
+  {
+    "text": "Fourth",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "header": 4
+    }
+  }
+]

@@ -1,0 +1,1 @@
+Escaped *stars* and _underscores_, a # hash, & entity, © and 2 < 3.

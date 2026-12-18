@@ -1,0 +1,26 @@
+[
+  {
+    "text": "A quoted line\ncontinued.",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "blockquote": {}
+    }
+  },
+  {
+    "text": "Second quoted paragraph.",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "blockquote": {}
+    }
+  },
+  {
+    "text": "After the quote.",
+    "attributes": {}
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {"text": "Commands:", "attributes": {}},
+  {"text": "\n", "attributes": {}},
+  {"text": "make test", "attributes": {}},
+  {"text": "\n", "attributes": {"code-block": {"code-block": "plain"}}},
+  {"text": "\n", "attributes": {}},
+  {"text": "fn main() {}", "attributes": {}},
+  {"text": "\n", "attributes": {"code-block": "rust"}},
+  {"text": "\n", "attributes": {"code-block": {"code-block": "rust"}}},
+  {"text": "// end", "attributes": {}},
+  {"text": "\n", "attributes": {"code-block": {"code-block": "rust"}}},
+  {"text": "echo hi", "attributes": {}},
+  {"text": "\n", "attributes": {"code-block": {"code-block": "bash"}}},
+  {"text": "Done.", "attributes": {}}
+]

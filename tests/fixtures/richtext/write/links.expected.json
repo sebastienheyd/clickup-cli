@@ -1,0 +1,59 @@
+[
+  {
+    "text": "See ",
+    "attributes": {}
+  },
+  {
+    "text": "the docs",
+    "attributes": {
+      "link": "https://example.com/docs"
+    }
+  },
+  {
+    "text": " and ",
+    "attributes": {}
+  },
+  {
+    "text": "https://example.org/auto",
+    "attributes": {
+      "link": "https://example.org/auto"
+    }
+  },
+  {
+    "text": ".",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "Also ",
+    "attributes": {}
+  },
+  {
+    "text": "bold link",
+    "attributes": {
+      "link": "https://example.com/b",
+      "bold": true
+    }
+  },
+  {
+    "text": " and mail ",
+    "attributes": {}
+  },
+  {
+    "text": "someone@example.com",
+    "attributes": {
+      "link": "mailto:someone@example.com"
+    }
+  },
+  {
+    "text": ".",
+    "attributes": {}
+  }
+]

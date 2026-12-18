@@ -1,0 +1,16 @@
+[
+  {"text": "Plain then ", "attributes": {}},
+  {"text": "bold", "attributes": {"bold": true}},
+  {"text": " and ", "attributes": {}},
+  {"text": "bold italic", "attributes": {"bold": true, "italic": true}},
+  {"text": " and ", "attributes": {}},
+  {"text": "struck", "attributes": {"strike": true}},
+  {"text": ", ", "attributes": {}},
+  {"text": "code", "attributes": {"code": true}},
+  {"text": ", ", "attributes": {}},
+  {"text": "a link", "attributes": {"link": "https://example.com"}},
+  {"text": ".", "attributes": {}},
+  {"text": "\n", "attributes": {}},
+  {"text": "\n", "attributes": {}},
+  {"text": "Second paragraph.", "attributes": {}}
+]

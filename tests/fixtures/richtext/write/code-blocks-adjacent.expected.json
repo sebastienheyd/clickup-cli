@@ -1,0 +1,30 @@
+[
+  {
+    "text": "make test",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "bash"
+      }
+    }
+  },
+  {
+    "text": "\n",
+    "attributes": {}
+  },
+  {
+    "text": "ok 12 tests",
+    "attributes": {}
+  },
+  {
+    "text": "\n",
+    "attributes": {
+      "code-block": {
+        "code-block": "plain"
+      }
+    }
+  }
+]

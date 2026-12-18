@@ -1,0 +1,5 @@
+[
+  {"text": "Ping ", "attributes": {}},
+  {"type": "user_mention", "text": "@Jane Roe", "user": {"id": 987654}},
+  {"text": " please.", "attributes": {}}
+]

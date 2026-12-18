@@ -1,0 +1,1 @@
+{"type":"bookmark","bookmark":{"url":"https://example.com","title":"Example"}}Before  after
